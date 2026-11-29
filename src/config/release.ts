@@ -34,7 +34,7 @@ export const releaseConfig: ReleaseConfig = {
   dmgDownloadUrl:
     "https://github.com/seorisae/preen-releases/releases/latest/download/Preen-PDF.dmg",
   sha256: "배포 시 체크섬 기입 예정",
-  contactEmail: "hello@seorisae.kr",
+  contactEmail: "hello@seorisae.com",
   previewScreenshotUrl: "",
   changelog: [
     "Rust + Metal(wgpu) 기반 초고속 네이티브 PDF 렌더링 엔진 탑재",

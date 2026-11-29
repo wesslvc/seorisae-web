@@ -7,5 +7,15 @@
   },
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "seorisae.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.seorisae.com",
+      "custom_domain": true
+    }
+  ]
 }
