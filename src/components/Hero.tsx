@@ -15,8 +15,8 @@ export function Hero({ onOpenDownload }: HeroProps) {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: prefersReducedMotion ? 0 : 0.1,
-        delayChildren: prefersReducedMotion ? 0 : 0.05,
+        staggerChildren: prefersReducedMotion ? 0 : 0.09,
+        delayChildren: prefersReducedMotion ? 0 : 0.04,
       },
     },
   };
@@ -41,27 +41,47 @@ export function Hero({ onOpenDownload }: HeroProps) {
       id="top"
       className="relative overflow-hidden px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
     >
-      {/* Subtle radial ambient dawn light behind the hero */}
+      {/* Sculpted two-layer dawn ambient light (slate blue frost + warm beige glint) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <motion.div
-          className="absolute left-1/2 top-16 h-[440px] w-[620px] -translate-x-1/2 rounded-full blur-3xl"
+          className="absolute left-1/2 top-8 h-[420px] w-[680px] -translate-x-1/2 rounded-full blur-[96px]"
           style={{
             background:
-              "radial-gradient(ellipse at 45% 40%, rgba(94, 118, 136, 0.24) 0%, rgba(226, 210, 178, 0.09) 48%, rgba(20, 25, 30, 0) 74%)",
+              "radial-gradient(ellipse at 50% 42%, rgba(94, 118, 136, 0.22) 0%, rgba(75, 98, 115, 0.08) 46%, rgba(20, 25, 30, 0) 75%)",
           }}
           animate={
             prefersReducedMotion
               ? undefined
               : {
-                  opacity: [0.72, 1, 0.72],
-                  scale: [0.98, 1.04, 0.98],
+                  opacity: [0.75, 1, 0.75],
+                  scale: [0.985, 1.03, 0.985],
                 }
           }
           transition={{
-            duration: 9.5,
+            duration: 10.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute left-[54%] top-16 h-[240px] w-[320px] -translate-x-1/2 rounded-full blur-[72px]"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(226, 210, 178, 0.12) 0%, rgba(226, 210, 178, 0.03) 48%, transparent 72%)",
+          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  opacity: [0.65, 0.95, 0.65],
+                  scale: [0.96, 1.04, 0.96],
+                }
+          }
+          transition={{
+            duration: 8.5,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -74,25 +94,25 @@ export function Hero({ onOpenDownload }: HeroProps) {
         animate="visible"
         className="mx-auto flex max-w-3xl flex-col items-center text-center"
       >
-        {/* App Icon with quiet breathing halo */}
+        {/* App Icon with refined optical rim glow (no box or border) */}
         <motion.div variants={itemVariants} className="relative mb-9">
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-7 rounded-full blur-2xl"
+            className="pointer-events-none absolute -inset-9 rounded-full blur-[34px]"
             style={{
               background:
-                "radial-gradient(circle, rgba(226, 210, 178, 0.16) 0%, rgba(94, 118, 136, 0.22) 45%, transparent 72%)",
+                "radial-gradient(circle at 46% 42%, rgba(111, 138, 158, 0.26) 0%, rgba(226, 210, 178, 0.14) 36%, transparent 70%)",
             }}
             animate={
               prefersReducedMotion
                 ? undefined
                 : {
-                    opacity: [0.6, 0.95, 0.6],
+                    opacity: [0.62, 0.96, 0.62],
                     scale: [0.95, 1.05, 0.95],
                   }
             }
             transition={{
-              duration: 7.5,
+              duration: 7.8,
               repeat: Infinity,
               ease: "easeInOut",
             }}
@@ -102,14 +122,14 @@ export function Hero({ onOpenDownload }: HeroProps) {
             alt="Preen PDF macOS 앱 아이콘"
             width={104}
             height={104}
-            className="relative h-[104px] w-[104px] select-none drop-shadow-[0_18px_36px_rgba(6,10,14,0.55)]"
+            className="relative h-[104px] w-[104px] select-none drop-shadow-[0_20px_38px_rgba(6,10,14,0.62)]"
           />
         </motion.div>
 
-        {/* Subtle product signature eyebrow using transparent preen-logo-glow.svg */}
+        {/* Product signature eyebrow using transparent preen-logo-glow.svg */}
         <motion.div
           variants={itemVariants}
-          className="mb-5 flex items-center gap-2 text-[13px] font-medium tracking-[0.02em] text-[#E2D2B2]/90"
+          className="mb-5 flex items-center gap-2 text-[13px] font-medium tracking-[0.015em] text-[#E2D2B2]/92"
         >
           <img
             src="/branding/preen-logo-glow.svg"
@@ -119,13 +139,13 @@ export function Hero({ onOpenDownload }: HeroProps) {
             height={26}
             className="h-[26px] w-[26px] shrink-0 select-none"
           />
-          <span>서리새의 첫 macOS 네이티브 PDF 도구</span>
+          <span>서리새의 첫 번째 macOS 네이티브 PDF 도구</span>
         </motion.div>
 
         {/* Main Copy */}
         <motion.h1
           variants={itemVariants}
-          className="max-w-2xl text-[2.25rem] font-semibold leading-[1.18] tracking-[-0.03em] text-[#FBF8F4] sm:text-[3.35rem]"
+          className="max-w-2xl text-[2.25rem] font-semibold leading-[1.18] tracking-[-0.03em] text-[#FBF8F4] sm:text-[3.4rem]"
         >
           깃털을 고르듯,
           <br className="sm:hidden" /> 문서를 단정하게.
@@ -134,14 +154,15 @@ export function Hero({ onOpenDownload }: HeroProps) {
         {/* Sub Copy */}
         <motion.p
           variants={itemVariants}
-          className="mt-6 max-w-xl text-[15.5px] leading-[1.75] text-[#97A7B5] sm:text-[17px]"
+          className="mt-6 max-w-xl text-[15.5px] leading-[1.78] text-[#97A7B5] sm:text-[17px]"
         >
-          서리새가 만든 첫 번째 macOS 네이티브 도구,{" "}
-          <span className="text-[#FBF8F4]/90">Preen PDF</span>. 무거운 플러그인
-          없이 Rust의 속도로 PDF를 읽고, 다듬고, 인쇄하세요.
+          무거운 플러그인도, 시선을 빼앗는 리본 메뉴도 덜어냈습니다.{" "}
+          <span className="text-[#FBF8F4]/92">Preen PDF</span>는 Rust와
+          Metal의 속도로 문서를 열고, 티 나지 않게 다듬고, 종이 위에 정확히
+          인쇄합니다.
         </motion.p>
 
-        {/* Actions */}
+        {/* Primary & Secondary Actions */}
         <motion.div
           variants={itemVariants}
           className="mt-10 flex flex-col items-center gap-3.5 sm:flex-row"
@@ -162,7 +183,7 @@ export function Hero({ onOpenDownload }: HeroProps) {
             href="#preview"
             className="inline-flex items-center gap-1 rounded-full px-5 py-3 text-[14.5px] font-medium text-[#97A7B5] transition-colors duration-200 hover:text-[#FBF8F4]"
           >
-            <span>앱 화면 미리보기</span>
+            <span>직접 눌러서 체험하기</span>
             <ChevronRight className="h-4 w-4 text-[#6C7C8A]" strokeWidth={1.8} />
           </a>
         </motion.div>
@@ -172,7 +193,7 @@ export function Hero({ onOpenDownload }: HeroProps) {
           variants={itemVariants}
           className="mt-6 text-[13px] tracking-[0.01em] text-[#6C7C8A]"
         >
-          {releaseConfig.version} · macOS 13.0+ · 무료 베타
+          {releaseConfig.version} · macOS 13.0+ Universal · 무료 베타
         </motion.p>
       </motion.div>
     </section>

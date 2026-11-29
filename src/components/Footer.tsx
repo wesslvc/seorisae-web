@@ -19,7 +19,7 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-2 text-[13px] text-[#6C7C8A]">
-            고요한 새벽빛처럼, 매일 쓰는 도구의 본질을 단정하게 빚습니다.
+            물까치의 새벽빛처럼, 매일 쓰는 도구의 본질을 단정하게 빚습니다.
           </p>
         </div>
 

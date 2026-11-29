@@ -14,7 +14,7 @@ export interface ReleaseConfig {
   contactEmail: string;
   /**
    * 실제 앱 스크린샷 경로를 넣으면(예: "/screenshots/preen-window.png")
-   * 프리뷰 섹션에 자동으로 표시됩니다. 비워두면 깔끔한 벡터 프리뷰가 표시됩니다.
+   * 인터랙티브 미리보기 대신 정적 스크린샷으로 교체됩니다. 비워두면 실제 앱 UI 체험이 표시됩니다.
    */
   previewScreenshotUrl?: string;
   changelog: string[];
@@ -37,9 +37,9 @@ export const releaseConfig: ReleaseConfig = {
   contactEmail: "hello@seorisae.com",
   previewScreenshotUrl: "",
   changelog: [
-    "Rust + Metal(wgpu) 기반 초고속 네이티브 PDF 렌더링 엔진 탑재",
-    "원본 굵기(wght)·자간·장평을 자동 보정하는 가변 폰트 스마트 텍스트 편집",
-    "양면 인쇄·용지 맞춤·배율·검정 잉크 전용 그레이스케일 정밀 인쇄 제어",
-    "멀티 탭·트랙패드 좌우 스와이프 탐색 및 영구 가리기(Redaction)·macOS Vision OCR 지원",
+    "Rust + Metal(wgpu) 기반 초고속 네이티브 PDF 렌더링 및 타일 메모리 최적화",
+    "CoreText 로컬 유사 폰트 Top 3 추천 및 가변 폰트(wght)·자간·장평 스마트 텍스트 편집",
+    "주변 2~4px 종이 배경색 자동 매칭 가리기(배경색 덮기·모자이크) 및 하부 텍스트 영구 삭제",
+    "B4 검색 자동완성·중철인쇄·모아찍기·수동 양면(밀림 복구)·검정 잉크 흑백 인쇄 & Vision OCR",
   ],
 };

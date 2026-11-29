@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  EyeOff,
+  Eraser,
   Layers,
   Printer,
   Type,
@@ -22,7 +22,8 @@ interface FeatureItem {
 const FEATURES: FeatureItem[] = [
   {
     title: "Rust 네이티브 속도",
-    description: "수백 페이지 문서도 지연 없이 즉시 렌더링",
+    description:
+      "Metal(wgpu) 가속과 3계층 타일 캐시로 수백 페이지 문서도 지연 없이 열고, 보이지 않는 원거리 페이지 메모리는 즉시 비워 가볍게 유지합니다.",
     tag: "Rust · Metal GPU",
     icon: Zap,
     colSpan: "md:col-span-3",
@@ -30,33 +31,37 @@ const FEATURES: FeatureItem[] = [
   },
   {
     title: "가변 폰트 스마트 텍스트 편집",
-    description: "원본의 굵기(wght)·자간·장평을 자동 보정해 티 나지 않는 수정",
-    tag: "Variable Font · wght",
+    description:
+      "macOS CoreText로 로컬 유사 폰트 Top 3를 온디바이스에서 추천하고, 원본의 굵기(wght)·자간·장평·잉크색을 자동 보정해 티 나지 않게 고칩니다.",
+    tag: "CoreText · wght",
     icon: Type,
     colSpan: "md:col-span-3",
     accent: "warm",
   },
   {
-    title: "정밀 인쇄 제어",
-    description: "양면 인쇄, 용지 맞춤·사용자 배율, 검정 잉크 전용 그레이스케일 지원",
-    tag: "Duplex · DeviceGray",
+    title: "정밀 인쇄 & 중철·수동 양면",
+    description:
+      "B4·직접 치수 자동완성, 자동·수동 양면(밀림 복구), 중철인쇄·모아찍기, 검정 잉크 전용 그레이스케일까지 실시간 용지 미리보기로 제어합니다.",
+    tag: "Booklet · DeviceGray",
     icon: Printer,
     colSpan: "md:col-span-2",
     accent: "slate",
   },
   {
-    title: "멀티 탭 & 좌우 페이지 탐색",
-    description: "여러 PDF를 탭으로 열고 트랙패드 스와이프로 한 장씩 쾌적하게 열람",
-    tag: "Multi-Tab · Trackpad",
+    title: "멀티 탭 & 5색 형광펜",
+    description:
+      "여러 PDF를 탭으로 열어 트랙패드 스와이프로 쾌적하게 넘기고, 5색 형광펜은 드래그로 칠하고 클릭 한 번으로 바로 지웁니다.",
+    tag: "Multi-Tab · 5 Colors",
     icon: Layers,
     colSpan: "md:col-span-2",
     accent: "warm",
   },
   {
-    title: "영구 가리기(Redaction) & OCR",
-    description: "민감한 정보 마스킹과 텍스트 추출",
-    tag: "Redaction · Vision OCR",
-    icon: EyeOff,
+    title: "주변색 매칭 가리기 & Vision OCR",
+    description:
+      "투박한 검은 네모 대신 주변 2~4px 종이 배경색을 자동 추출해 감쪽같이 덮거나 모자이크 처리하고, 저장 시 하부 텍스트까지 완전히 삭제합니다. 스캔 문서는 macOS Vision OCR로 추출합니다.",
+    tag: "Seamless Redact · OCR",
+    icon: Eraser,
     colSpan: "md:col-span-2",
     accent: "slate",
   },
@@ -85,7 +90,8 @@ export function FeaturesSection() {
             덜어낸 자리마다, 본질의 완성도를 채웠습니다.
           </h2>
           <p className="mt-3.5 text-[15.5px] leading-[1.75] text-[#97A7B5]">
-            문서를 읽고 고치고 출력하는 핵심 흐름에 집중한 macOS 네이티브 설계.
+            읽기·고치기·가리기·인쇄하기까지, 문서 작업의 핵심 흐름을 macOS
+            네이티브 API로 처음부터 다시 빚었습니다.
           </p>
         </motion.div>
 
@@ -128,7 +134,7 @@ export function FeaturesSection() {
                   <h3 className="text-[18px] font-semibold leading-[1.35] tracking-[-0.025em] text-[#FBF8F4]">
                     {feature.title}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#97A7B5]">
+                  <p className="mt-2.5 text-[14.5px] leading-[1.72] text-[#97A7B5]">
                     {feature.description}
                   </p>
                 </div>
@@ -136,7 +142,7 @@ export function FeaturesSection() {
                 {/* Subtle bottom hairline accent on hover */}
                 <div
                   aria-hidden="true"
-                  className="mt-7 h-px w-full bg-gradient-to-r from-transparent via-[rgba(238,242,247,0.08)] to-transparent transition-opacity duration-300 group-hover:via-[rgba(226,210,178,0.22)]"
+                  className="mt-7 h-px w-full bg-gradient-to-r from-transparent via-[rgba(238,242,247,0.08)] to-transparent transition-opacity duration-300 group-hover:via-[rgba(226,210,178,0.24)]"
                 />
               </motion.div>
             );
