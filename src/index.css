@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  --color-dawn-bg: #14191E;
+  --color-dawn-surface: #1A2128;
+  --color-dawn-elevated: #212A33;
+  --color-slate-accent: #5E7688;
+  --color-slate-hover: #6F8A9E;
+  --color-warm-accent: #E2D2B2;
+  --color-ink-primary: #FBF8F4;
+  --color-ink-secondary: #97A7B5;
+  --color-ink-muted: #6C7C8A;
+}
+
+@layer base {
+  html {
+    background-color: #14191E;
+    color: #FBF8F4;
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv05";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #14191E;
+    color: #FBF8F4;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Subtle paper-dawn ambient noise overlay */
+.dawn-grain {
+  background-image: radial-gradient(rgba(251, 248, 244, 0.028) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.hairline {
+  border-color: rgba(238, 242, 247, 0.08);
+}
+
+.hairline-strong {
+  border-color: rgba(238, 242, 247, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
