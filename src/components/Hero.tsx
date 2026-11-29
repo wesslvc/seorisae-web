@@ -193,7 +193,7 @@ export function Hero({ onOpenDownload }: HeroProps) {
           variants={itemVariants}
           className="mt-6 text-[13px] tracking-[0.01em] text-[#6C7C8A]"
         >
-          {releaseConfig.version} · macOS 13.0+ Universal · 무료 베타
+          {releaseConfig.version} · {releaseConfig.requirementsShort} · 무료 베타
         </motion.p>
       </motion.div>
     </section>
