@@ -47,7 +47,7 @@ function KeyCap({ children }: { children: string }) {
 
 export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [tab, setTab] = useState<InstallTab>("dmg");
+  const [tab, setTab] = useState<InstallTab>("oneline");
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [changelogOpen, setChangelogOpen] = useState(false);
@@ -177,20 +177,8 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               </button>
             </div>
 
-            {/* 2-Tab Install Switcher */}
+            {/* 2-Tab Install Switcher (Default: One-Line Auto Install) */}
             <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl border hairline bg-[#14191E] p-1">
-              <button
-                type="button"
-                onClick={() => setTab("dmg")}
-                className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium transition-all ${
-                  tab === "dmg"
-                    ? "bg-[#26313B] text-[#FBF8F4] shadow-[0_1px_4px_rgba(0,0,0,0.3)]"
-                    : "text-[#97A7B5] hover:text-[#FBF8F4]"
-                }`}
-              >
-                <ArrowDownToLine className="h-3.5 w-3.5" strokeWidth={1.8} />
-                <span>DMG 직접 설치</span>
-              </button>
               <button
                 type="button"
                 onClick={() => setTab("oneline")}
@@ -202,6 +190,21 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               >
                 <Terminal className="h-3.5 w-3.5 text-[#E2D2B2]" strokeWidth={1.8} />
                 <span>한 줄 자동 설치</span>
+                <span className="rounded bg-[#E2D2B2]/16 px-1.5 py-0.2 text-[10px] font-medium text-[#E2D2B2]">
+                  추천
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("dmg")}
+                className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium transition-all ${
+                  tab === "dmg"
+                    ? "bg-[#26313B] text-[#FBF8F4] shadow-[0_1px_4px_rgba(0,0,0,0.3)]"
+                    : "text-[#97A7B5] hover:text-[#FBF8F4]"
+                }`}
+              >
+                <ArrowDownToLine className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <span>DMG 직접 설치</span>
               </button>
             </div>
 
@@ -364,16 +367,22 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
                     )}
                   </motion.button>
 
-                  {/* 3-Keycap Visual Flow */}
-                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 text-[12px] text-[#97A7B5]">
+                  {/* 3-Keycap Visual Flow — highlights cleanly right after Copy */}
+                  <div
+                    className={`mt-3.5 flex flex-wrap items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-[12px] transition-colors duration-200 ${
+                      copiedKey === "oneline"
+                        ? "border-[#E2D2B2]/40 bg-[#E2D2B2]/10 text-[#FBF8F4]"
+                        : "border-transparent bg-[#14191E]/55 text-[#97A7B5]"
+                    }`}
+                  >
                     <KeyCap>⌘ Space</KeyCap>
-                    <span>터미널 실행</span>
+                    <span>터미널</span>
                     <span className="text-[#6C7C8A]">→</span>
                     <KeyCap>⌘ V</KeyCap>
                     <span>붙여넣기</span>
                     <span className="text-[#6C7C8A]">→</span>
                     <KeyCap>Enter</KeyCap>
-                    <span className="text-[#E2D2B2]">자동 설치 및 실행</span>
+                    <span className="font-medium text-[#E2D2B2]">바로 실행</span>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t hairline pt-2.5 text-[11.5px] text-[#6C7C8A]">
