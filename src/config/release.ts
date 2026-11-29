@@ -31,7 +31,8 @@ export const releaseConfig: ReleaseConfig = {
   fileFormat: "macOS 디스크 이미지 (.dmg)",
   fileSize: "20.3 MB",
   dmgFileName: "Preen-PDF-0.4.5.dmg",
-  dmgDownloadUrl: "/downloads/Preen-PDF-0.4.5.dmg",
+  dmgDownloadUrl:
+    "https://github.com/wesslvc/seorisae-web/releases/download/v0.4.5-beta/Preen-PDF-0.4.5.dmg",
   sha256: "0735399b515fa47fccd0d2d439c3aaf285dc89e272fd803a652de36ed294c535",
   contactEmail: "hello@seorisae.com",
   previewScreenshotUrl: "",
