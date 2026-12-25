@@ -1,17 +1,17 @@
 /* Preen PDF 화면. 규칙은 seorisae-ui.css, 여기서는 종이와 설치 창만 정한다. */
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--s-bg); }
-body { color: var(--s-ink); font: 400 1rem/1.7 var(--s-font); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+body { color: var(--s-ink); font: 400 var(--s-body)/1.7 var(--s-font); word-break: keep-all; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 :root { --paper: #fbf9f4; --paper-ink: #22252a; --paper-2: #5f646c; }
 
 /* ── 왼쪽 글 ── */
-.pp-icon { display: block; width: 84px; height: 84px; border-radius: 24px; margin-bottom: 22px; }
+.pp-icon { display: block; width: 72px; height: 72px; border-radius: 21px; margin-bottom: 18px; }
 h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-height: 1.2; letter-spacing: -0.04em; }
 .s-nav .s-btn { min-height: 44px; padding: 0 20px; }
 .pp-icon, .s-logo img { box-shadow: 0 0 0 1px var(--s-press); }
-.pp-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.s-pane .pp-req { margin-top: 18px; font-size: 0.9375rem; color: var(--s-ink-3); }
+.pp-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.s-pane .pp-req { margin-top: 14px; font-size: 0.875rem; color: var(--s-ink-3); }
 
 /* ── 종이 ── */
 .pp-stage { perspective: 1800px; }
@@ -74,16 +74,16 @@ h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-hei
 /* ── 오른쪽 조절 ── */
 .pp-side { position: absolute; z-index: 2; right: var(--s-pad); top: 50%; width: max(180px, 14vw); transform: translateY(-52%); }
 .pp-side.in { animation: s-in 0.7s var(--s-ease) 0.12s backwards; }
-.pp-side h3 { margin: 0 0 14px; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.02em; }
+.pp-side h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 650; letter-spacing: -0.02em; }
 .pp-side dl { margin: 0; display: grid; gap: 14px; }
-.pp-side dt { font-size: 0.9375rem; color: var(--s-ink-3); }
-.pp-side dd { margin: 0; font-size: 1.0625rem; font-weight: 550; }
-.opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--s-ink-2); font-size: 1rem; font-weight: 550; text-align: left; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease; }
+.pp-side dt { font-size: 0.875rem; color: var(--s-ink-3); }
+.pp-side dd { margin: 0; font-size: 1rem; font-weight: 550; }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--s-ink-2); font-size: 0.9375rem; font-weight: 550; text-align: left; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease; }
 .opt:hover { color: var(--s-ink); }
 .opt.on { background: var(--s-soft); color: var(--s-ink); }
 .opt i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
 .opts { margin: 0 -16px; }
-.pp-side label { display: block; margin-bottom: 18px; font-size: 1rem; color: var(--s-ink-2); }
+.pp-side label { display: block; margin-bottom: 16px; font-size: 0.9375rem; color: var(--s-ink-2); }
 .pp-side label output { float: right; color: var(--s-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .pp-side input[type="range"] { display: block; width: 100%; height: 28px; margin: 2px 0 0; appearance: none; background: none; cursor: pointer; }
 .pp-side input::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(var(--s-ink), var(--s-ink)) no-repeat 0/var(--v) 100% var(--s-press); }
@@ -91,7 +91,7 @@ h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-hei
 .pp-side input::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--s-ink); }
 .pp-side input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--s-ink); }
 .pp-side input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--s-ink); }
-.pp-tip { margin: 14px 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--s-ink-3); }
+.pp-tip { margin: 12px 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--s-ink-3); }
 
 .pp-theme { border: 0; background: none; color: inherit; padding: 0; cursor: pointer; }
 .pp-theme:hover { color: var(--s-ink); }
@@ -101,7 +101,7 @@ h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-hei
 .dl { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 34px 34px 30px; border: 0; border-radius: var(--s-r-3); background: var(--s-rise); color: var(--s-ink); box-shadow: var(--s-pop); overflow-y: auto; }
 .dl[open] { animation: s-in 0.5s var(--s-ease); }
 .dl::backdrop { background: rgba(8, 9, 11, 0.6); }
-.dl h2 { margin: 0; font-size: 1.625rem; font-weight: 650; letter-spacing: -0.035em; line-height: 1.35; }
+.dl h2 { margin: 0; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.035em; line-height: 1.35; }
 .dl p { margin: 8px 0 0; color: var(--s-ink-2); }
 .dl .x { float: right; display: grid; place-items: center; width: 42px; height: 42px; margin: -6px -8px 0 0; border: 0; border-radius: 50%; background: none; color: var(--s-ink-2); cursor: pointer; }
 .dl .x:hover { background: var(--s-soft); color: var(--s-ink); }
@@ -120,7 +120,7 @@ h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-hei
 .dl small a { color: var(--s-ink-2); }
 
 @media (max-width: 900px) {
-  .pp-stage { height: min(112vw, 58vh); overflow: hidden; }
+  .pp-stage { height: min(92vw, 44vh); overflow: hidden; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   .pp-lamp, .pp-rig { left: 50%; }
   .pp-lamp { top: 50%; width: 700px; height: 700px; }
   .pp-rig { top: 50%; }
@@ -132,7 +132,9 @@ h1.pp-h { margin: 2px 0 14px; font-size: var(--s-h1); font-weight: 650; line-hei
   .pp-side dl { grid-template-columns: repeat(3, auto); justify-content: space-between; }
   .pp-side .opts { display: flex; flex-wrap: wrap; margin: 0 -8px; }
   .opt { width: auto; padding: 0 14px; }
-  .pp-icon { width: 64px; height: 64px; border-radius: 19px; margin-bottom: 14px; }
+  .pp-icon { display: none; }
+  .pp-act { margin-top: 16px; }
+  .s-nav .s-btn { min-height: 40px; padding: 0 16px; }
   .pp-act .s-btn { flex: 1 1 auto; }
   .dl { padding: 26px 22px 24px; }
 }

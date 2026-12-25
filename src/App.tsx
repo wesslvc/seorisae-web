@@ -201,7 +201,7 @@ function Dock({ value, onPick }: { value: Mode; onPick: (m: Mode) => void }) {
     <nav className="s-dock" role="tablist" aria-label="기능" ref={nav} onKeyDown={key}>
       <i className="s-dock-m" ref={mark} />
       {MODES.map((x) => (
-        <button key={x.id} id={`t-${x.id}`} type="button" role="tab" aria-selected={x.id === value} aria-controls="pane" tabIndex={x.id === value ? 0 : -1} className={x.id === value ? "on" : ""} onClick={() => onPick(x.id)}>{x.tab}</button>
+        <button key={x.id} id={`t-${x.id}`} type="button" role="tab" aria-selected={x.id === value} aria-controls="pane" tabIndex={x.id === value ? 0 : -1} className={x.id === value ? "on" : ""} data-n={x.id === "ocr" ? "인식" : undefined} onClick={() => onPick(x.id)}>{x.tab}</button>
       ))}
     </nav>
   );
