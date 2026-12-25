@@ -10,11 +10,7 @@
   },
   "routes": [
     {
-      "pattern": "seorisae.com",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.seorisae.com",
+      "pattern": "preenpdf.seorisae.com",
       "custom_domain": true
     }
   ]
