@@ -3,10 +3,10 @@
 # Source: https://github.com/wesslvc/seorisae-web
 set -euo pipefail
 
-VERSION="v0.4.5-beta"
-DMG_NAME="Preen-PDF-0.4.5.dmg"
+VERSION="v0.5.0-beta"
+DMG_NAME="Preen-PDF-0.5.0.dmg"
 DMG_URL="https://github.com/wesslvc/seorisae-web/releases/download/${VERSION}/${DMG_NAME}"
-EXPECTED_SHA256="0735399b515fa47fccd0d2d439c3aaf285dc89e272fd803a652de36ed294c535"
+EXPECTED_SHA256="64ccb187ed405b51bb14546f8131ec9c5c22274b206efd143183fefe84cced78"
 APP_NAME="Preen PDF.app"
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
